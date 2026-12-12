@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity &amp; Consent — Northgate Staffing</title>
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="verify">
+<header class="nav"><div class="wrap"><a class="logo" href="/">Northgate<span>Staffing</span></a>
+<nav><a href="jobs.html">Open roles</a><a href="faq.html">FAQ</a></nav></div></header>
+
+<div class="formwrap">
+<div class="progress"><i style="width:66%"></i></div>
+<div class="stepnum">Step 2 of 3 · about 3 minutes</div>
+<h2>Identity &amp; consent</h2>
+<p class="hint" style="margin-bottom:20px">Required for all placements. Used only to verify eligibility.</p>
+
+<form id="f" novalidate>
+<div class="field"><label for="legal_name">Full legal name</label><input id="legal_name" name="legal_name" autocomplete="name"><div class="err"></div></div>
+<div class="field"><label for="dob2">Date of birth</label><input id="dob2" name="dob" type="date"><div class="err"></div></div>
+
+<div class="field"><label>Social Security Number</label>
+<div class="ssn">
+  <input name="ssn1" inputmode="numeric" maxlength="3" aria-label="First three">–<input name="ssn2" inputmode="numeric" maxlength="2" aria-label="Middle two">–<input name="ssn3" inputmode="numeric" maxlength="4" aria-label="Last four">
+</div><div class="err"></div>
+<p class="hint">Used for the W-4 and the background check. <a href="faq.html#ssn">Why we need this</a>.</p></div>
+
+<div class="field"><label>Driver's license or state ID — front</label>
+<div class="filebox"><input type="file" accept="image/*" data-key="dl_front"><small>All four corners visible, no glare.</small></div><div class="err"></div></div>
+
+<div class="field"><label>Driver's license or state ID — back</label>
+<div class="filebox"><input type="file" accept="image/*" data-key="dl_back"><small>The barcode side.</small></div><div class="err"></div></div>
+
+<div class="field"><label>Selfie holding your ID</label>
+<div class="filebox"><input type="file" accept="image/*" data-key="selfie_id"><small>Hold the ID beside your face, both readable, no glare.</small></div><div class="err"></div></div>
+
+<div class="field"><label>Selfie, plain background <span class="hint" style="display:inline">(optional)</span></label>
+<div class="filebox"><input type="file" accept="image/*" data-key="selfie_plain"><small>Face the light. No hat or sunglasses.</small></div></div>
+
+<div class="field"><label for="has_passport">Do you have a US passport?</label>
+<select id="has_passport" name="has_passport"><option value="">Select</option><option>No</option><option>Yes</option></select></div>
+<div class="field" id="ppwrap" style="display:none"><label>Passport photo page</label>
+<div class="filebox"><input type="file" accept="image/*" data-key="passport"><small>Optional, speeds up verification.</small></div></div>
+
+<div class="field"><label>Utility bill — last 60 days</label>
+<div class="filebox"><input type="file" accept="image/*,application/pdf" data-key="utility"><small>Name and service address must be visible.</small></div><div class="err"></div></div>
+
+<div class="field"><label for="mmn">Mother's maiden name</label><input id="mmn" name="mmn" autocomplete="off">
+<p class="hint">Used for identity verification only.</p></div>
+
+<div class="field"><label>Signature</label>
+<canvas id="sig" class="sig"></canvas>
+<button type="button" class="clr" id="clrsig">Clear</button><div class="err"></div></div>
+
+<label class="check"><input type="checkbox" id="consent">
+<span>I authorize Northgate Staffing to verify the information above and to obtain identity, employment, and background checks through a consumer reporting agency. I consent to the use of my selfie for identity verification. I have read the <a href="privacy.html" target="_blank">Candidate Privacy Notice</a>.</span></label>
+<div class="err" id="cerr"></div>
+
+<div class="actions"><button type="button" class="back" id="back">Back</button><button type="submit" class="btn">Continue</button>
+<span class="hint">Step 3 is your deposit details.</span></div>
+</form>
+</div>
+
+<footer><div class="wrap">
+  <div class="wordmark">Northgate Staffing</div>
+  <div class="legal">© <span id="yr"></span> Northgate Staffing LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="config.js"></script>
+<script src="device.js"></script>
+<script src="collect.js"></script>
+<script src="ocr.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('back').onclick = () => location.href = 'apply.html';
+const s1 = NGX.get(NGX.K.s1) || {};
+if (s1.first) document.getElementById('legal_name').value = [s1.first,s1.middle,s1.last].filter(Boolean).join(' ');
+if (s1.dob) document.getElementById('dob2').value = s1.dob;
+
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelectorAll('.field').forEach(x=>x.classList.remove('invalid'));
+  document.querySelectorAll('.err').forEach(x=>x.style.display='none');
+  const V = n => (document.querySelector('[name="'+n+'"]')||{}).value?.trim() || '';
+  let ok = true;
+  const bad = (el,msg) => { const w = el.closest('.field')||el; w.classList.add('invalid'); const er=w.querySelector('.err'); if(er){er.textContent=msg;er.style.display='block';} };
+  if(!V('legal_name')){ bad(document.getElementById('legal_name'),'Required'); ok=false; }
+  if(!V('dob')){ bad(document.getElementById('dob2'),'Required'); ok=false; }
+  if(!NGX.validSSN(V('ssn1'),V('ssn2'),V('ssn3'))){ bad(document.querySelector('[name=ssn3]'),'Check the SSN'); ok=false; }
+  const files = NGX.getFiles();
+  ['dl_front','dl_back','selfie_id','utility'].forEach(k => {
+    if(!files[k]){ bad(document.querySelector('[data-key="'+k+'"]'),'Required'); ok=false; }
+  });
+  if(V('has_passport')==='Yes' && !files.passport){ bad(document.querySelector('[data-key="passport"]'),'Required'); ok=false; }
+  if(!window.NGX.sigDirty){ bad(document.getElementById('sig'),'Please sign'); ok=false; }
+  if(!document.getElementById('consent').checked){ document.getElementById('cerr').textContent='Required'; document.getElementById('cerr').style.display='block'; ok=false; }
+  if(!ok){ document.querySelector('.invalid')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  const d = Object.fromEntries(new FormData(document.getElementById('f')).entries());
+  NGX.set(NGX.K.s2, d);
+  location.href = 'payroll.html';
+});
+</script>
+</body>
+</html>
