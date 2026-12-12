@@ -1,0 +1,28 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to = "https://www.northgate-staffing.online/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["northgate-staffing.online"] }
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(self), microphone=(self)"
+    Strict-Transport-Security = "max-age=15552000; includeSubDomains; preload"
+
+[[headers]]
+  for = "/style.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/collect.js"
+  [headers.values]
+    Cache-Control = "public, max-age=300"
