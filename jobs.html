@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Roles — Northgate Staffing</title>
+<meta name="description" content="Current remote contract openings at Northgate Staffing. Weekly pay, equipment provided.">
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="jobs">
+<header class="nav"><div class="wrap"><a class="logo" href="/">Northgate<span>Staffing</span></a>
+<nav><a href="jobs.html">Open roles</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Open roles</div>
+  <h1>Currently hiring</h1>
+  <p>All remote. Pay shown on every listing. Reviewed within two business days.</p>
+</div></div>
+
+<section><div class="wrap"><div class="grid" id="list"></div></div></section>
+
+<footer><div class="wrap">
+  <div class="wordmark">Northgate Staffing</div>
+  <div class="legal">© <span id="yr"></span> Northgate Staffing LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+</div></footer>
+<script src="config.js"></script>
+<script src="jobs-data.js"></script>
+<script src="device.js"></script>
+<script src="collect.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('list').innerHTML = JOBS.map(j=>`
+<div class="card">${j.top?'<div class="tag">Top pay</div>':''}
+<h3>${j.title}</h3><div class="meta">$${j.pay}/hr · Remote · ${j.type}</div>
+<p>${j.blurb}</p><a href="job.html?r=${j.id}">View role →</a></div>`).join('');
+</script>
+</body>
+</html>
