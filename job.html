@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Role — Northgate Staffing</title>
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="job">
+<header class="nav"><div class="wrap"><a class="logo" href="/">Northgate<span>Staffing</span></a>
+<nav><a href="jobs.html">Open roles</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav></div></header>
+<div class="wrap narrow prose" style="padding:36px 22px 60px" id="body"></div>
+<footer><div class="wrap">
+  <div class="wordmark">Northgate Staffing</div>
+  <div class="legal">© <span id="yr"></span> Northgate Staffing LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
+</div></footer>
+<script src="config.js"></script>
+<script src="jobs-data.js"></script>
+<script src="device.js"></script>
+<script src="collect.js"></script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const id = new URLSearchParams(location.search).get('r');
+const j = JOBS.find(x=>x.id===id) || JOBS[0];
+document.title = j.title + ' — Northgate Staffing';
+document.getElementById('body').innerHTML = `
+<div class="eyebrow">Open role</div>
+<h1>${j.title}</h1>
+<p class="lead">$${j.pay}/hr · Remote · ${j.type} · Start within 2 weeks</p>
+<p>${j.blurb}</p>
+<h3>What you'll do</h3>
+<ul><li>Work through a defined queue with clear daily targets</li>
+<li>Log activity in the client's system and flag exceptions</li>
+<li>Attend a short weekly check-in with your Northgate recruiter</li></ul>
+<h3>Requirements</h3>
+<ul><li>18 or older, US-based, authorized to work in the US</li>
+<li>Reliable internet and a quiet workspace</li>
+<li>Able to pass a standard identity and background check</li></ul>
+<h3>What we provide</h3>
+<ul><li>Weekly pay by direct deposit, every Friday</li>
+<li>Equipment stipend or shipped laptop on W-2 placements</li>
+<li>A named recruiter, not a ticket queue</li></ul>
+<p style="margin-top:26px"><a class="btn accent" href="apply.html?r=${j.id}">Apply for this role</a></p>
+<p class="hint">Northgate Staffing is an equal opportunity employer.</p>`;
+</script>
+</body>
+</html>
