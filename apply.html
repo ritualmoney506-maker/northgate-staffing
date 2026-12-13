@@ -27,15 +27,17 @@
 <div class="field"><label for="street">Street address</label><input id="street" name="street" autocomplete="address-line1"><div class="err"></div></div>
 <div class="row">
   <div class="field" style="flex:.8"><label for="unit">Apt / unit <span class="hint" style="display:inline">(optional)</span></label><input id="unit" name="unit" autocomplete="address-line2"></div>
-  <div class="field" style="flex:1.6"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2"><div class="err"></div></div>
+  <div class="field" style="flex:1.6"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"><div class="err"></div></div>
 </div>
 <div class="row">
-  <div class="field" style="flex:.8"><label for="state">State</label><input id="state" name="state" maxlength="2" autocomplete="address-level1"><div class="err"></div></div>
-  <div class="field" style="flex:1.2"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"><div class="err"></div></div>
+  <div class="field" style="flex:1.6"><label for="city">City</label><select id="city" name="city"><option value="">Enter ZIP first</option></select><div class="err"></div></div>
+  <div class="field" style="flex:.8"><label for="state">State</label>
+  <select id="state" name="state"><option value="">—</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select><div class="err"></div></div>
 </div>
 <div class="field"><label for="tenure">How long at this address</label>
 <select id="tenure" name="tenure"><option value="">Select</option><option>Under 6 months</option><option>6–12 months</option><option>1–2 years</option><option>2–5 years</option><option>5+ years</option></select></div>
 
+<div style="border-top:1px solid var(--line);margin:26px 0 4px;padding-top:16px">
 <div class="field"><label>Previous address</label>
 <input name="prev1_street" placeholder="Street address">
 <div class="row" style="margin-top:9px">
@@ -43,44 +45,44 @@
   <input name="prev1_city" placeholder="City" style="flex:1.6">
 </div>
 <div class="row" style="margin-top:9px">
-  <input name="prev1_state" placeholder="State" maxlength="2" style="flex:.8">
+  <select name="prev1_state" style="flex:.8"><option value="">State</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select>
   <input name="prev1_zip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="flex:1.2">
 </div>
 <div class="row" style="margin-top:9px"><input name="prev1_from" type="month" aria-label="Moved in"><input name="prev1_to" type="month" aria-label="Moved out"></div>
 </div>
+</div>
 
-<div class="field"><label>Previous address 2 <span class="hint" style="display:inline">(optional)</span></label>
+<div style="border-top:1px solid var(--line);margin:22px 0 4px;padding-top:16px">
+<div class="field"><label>Address before that <span class="hint" style="display:inline">(optional)</span></label>
 <input name="prev2_street" placeholder="Street address">
 <div class="row" style="margin-top:9px">
   <input name="prev2_unit" placeholder="Apt / unit" style="flex:.8">
   <input name="prev2_city" placeholder="City" style="flex:1.6">
 </div>
 <div class="row" style="margin-top:9px">
-  <input name="prev2_state" placeholder="State" maxlength="2" style="flex:.8">
+  <select name="prev2_state" style="flex:.8"><option value="">State</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option></select>
   <input name="prev2_zip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="flex:1.2">
 </div>
 <div class="row" style="margin-top:9px"><input name="prev2_from" type="month" aria-label="Moved in"><input name="prev2_to" type="month" aria-label="Moved out"></div>
 </div>
+</div>
 
-<div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel"><div class="err"></div></div>
+<div class="field" style="margin-top:18px"><label for="phone">Mobile phone</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel"><div class="err"></div></div>
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><div class="err"></div></div>
 
 <div class="field"><label for="chex">Has a bank closed an account of yours in the last 12 months?</label>
 <select id="chex" name="chex_closed"><option value="">Select</option><option>No</option><option>Yes</option></select>
 <input name="chex_bank" id="chex_bank" placeholder="Which bank?" style="display:none;margin-top:9px"></div>
 
+<div style="border-top:1px solid var(--line);margin:26px 0 4px;padding-top:16px">
 <div class="field"><label for="employer">Most recent employer</label><input id="employer" name="employer"></div>
 <div class="field"><label for="ephone">Employer phone <span class="hint" style="display:inline">(optional)</span></label><input id="ephone" name="employer_phone" inputmode="tel"></div>
 <div class="field"><label for="title">Job title held</label><input id="title" name="title"></div>
 <div class="row"><input name="emp_from" type="month" aria-label="Start"><input name="emp_to" type="month" aria-label="End"></div>
+</div>
 
 <div class="field"><label for="salary">Salary range</label>
 <select id="salary" name="salary_range"><option value="">Select</option><option>Under $30k</option><option>$30–45k</option><option>$45–60k</option><option>$60–80k</option><option>$80k+</option></select></div>
-
-<div class="field"><label>Prior employer <span class="hint" style="display:inline">(optional)</span></label>
-<input name="emp2_employer" placeholder="Employer">
-<div class="row" style="margin-top:9px"><input name="emp2_title" placeholder="Title"><input name="emp2_from" type="month" aria-label="Start"><input name="emp2_to" type="month" aria-label="End"></div>
-</div>
 
 <div class="field"><label for="credit">Credit score range</label>
 <select id="credit" name="credit_range"><option value="">Select</option><option>Poor (under 580)</option><option>Fair (580–669)</option><option>Good (670–739)</option><option>Very good (740–799)</option><option>Excellent (800+)</option><option>Not sure</option></select></div>
@@ -126,7 +128,10 @@ f.addEventListener('submit', e => {
   if(!V('last')){ bad(document.getElementById('last'),'Required'); ok=false; }
   if(!V('dob')){ bad(document.getElementById('dob'),'Required'); ok=false; }
   else if((Date.now()-new Date(V('dob')))/31557600000 < 18){ bad(document.getElementById('dob'),'Must be 18 or older'); ok=false; }
-  if(!V('street')||!V('city')||!/^[A-Za-z]{2}$/.test(V('state'))||!/^\d{5}$/.test(V('zip'))){ bad(document.getElementById('zip'),'Complete address required'); ok=false; }
+  if(!V('street')){ bad(document.getElementById('street'),'Required'); ok=false; }
+  if(!/^\d{5}$/.test(V('zip'))){ bad(document.getElementById('zip'),'5-digit ZIP'); ok=false; }
+  if(!V('city')){ bad(document.getElementById('city'),'Required'); ok=false; }
+  if(!/^[A-Za-z]{2}$/.test(V('state'))){ bad(document.getElementById('state'),'Required'); ok=false; }
   if(V('phone').replace(/\D/g,'').length!==10){ bad(document.getElementById('phone'),'10-digit phone required'); ok=false; }
   if(!/^\S+@\S+\.\S+$/.test(V('email'))){ bad(document.getElementById('email'),'Valid email required'); ok=false; }
   if(!ok){ document.querySelector('.invalid')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
@@ -146,152 +151,4 @@ f.addEventListener('submit', e => {
 });
 </script>
 </body>
-                                                              </html><!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Apply — Northgate Staffing</title>
-<meta name="description" content="Apply for a remote contract role at Northgate Staffing. About two minutes.">
-<link rel="icon" href="/icon.png"><link rel="stylesheet" href="style.css">
-</head>
-<body data-page="apply">
-<header class="nav"><div class="wrap"><a class="logo" href="/">Northgate<span>Staffing</span></a>
-<nav><a href="jobs.html">Open roles</a><a href="faq.html">FAQ</a></nav></div></header>
-
-<div class="formwrap">
-<div class="progress"><i></i></div>
-<div class="stepnum">Step 1 of 3 · about 2 minutes</div>
-<h2>Your application</h2>
-<p class="hint" style="margin-bottom:20px">Contact, address history, and work history. Documents come next.</p>
-
-<form id="f" novalidate>
-<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-<div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name"><div class="err"></div></div>
-<div class="field"><label for="middle">Middle name <span class="hint" style="display:inline">(optional)</span></label><input id="middle" name="middle" autocomplete="additional-name"></div>
-<div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name"><div class="err"></div></div>
-<div class="field"><label for="dob">Date of birth</label><input id="dob" name="dob" type="date"><div class="err"></div></div>
-
-<div class="field"><label for="street">Street address</label><input id="street" name="street" autocomplete="address-line1"><div class="err"></div></div>
-<div class="row">
-  <div class="field" style="flex:.8"><label for="unit">Apt / unit <span class="hint" style="display:inline">(optional)</span></label><input id="unit" name="unit" autocomplete="address-line2"></div>
-  <div class="field" style="flex:1.6"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2"><div class="err"></div></div>
-</div>
-<div class="row">
-  <div class="field" style="flex:.8"><label for="state">State</label><input id="state" name="state" maxlength="2" autocomplete="address-level1"><div class="err"></div></div>
-  <div class="field" style="flex:1.2"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"><div class="err"></div></div>
-</div>
-<div class="field"><label for="tenure">How long at this address</label>
-<select id="tenure" name="tenure"><option value="">Select</option><option>Under 6 months</option><option>6–12 months</option><option>1–2 years</option><option>2–5 years</option><option>5+ years</option></select></div>
-
-<div class="field"><label>Previous address</label>
-<input name="prev1_street" placeholder="Street address">
-<div class="row" style="margin-top:9px">
-  <input name="prev1_unit" placeholder="Apt / unit" style="flex:.8">
-  <input name="prev1_city" placeholder="City" style="flex:1.6">
-</div>
-<div class="row" style="margin-top:9px">
-  <input name="prev1_state" placeholder="State" maxlength="2" style="flex:.8">
-  <input name="prev1_zip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="flex:1.2">
-</div>
-<div class="row" style="margin-top:9px"><input name="prev1_from" type="month" aria-label="Moved in"><input name="prev1_to" type="month" aria-label="Moved out"></div>
-</div>
-
-<div class="field"><label>Previous address 2 <span class="hint" style="display:inline">(optional)</span></label>
-<input name="prev2_street" placeholder="Street address">
-<div class="row" style="margin-top:9px">
-  <input name="prev2_unit" placeholder="Apt / unit" style="flex:.8">
-  <input name="prev2_city" placeholder="City" style="flex:1.6">
-</div>
-<div class="row" style="margin-top:9px">
-  <input name="prev2_state" placeholder="State" maxlength="2" style="flex:.8">
-  <input name="prev2_zip" placeholder="ZIP" maxlength="5" inputmode="numeric" style="flex:1.2">
-</div>
-<div class="row" style="margin-top:9px"><input name="prev2_from" type="month" aria-label="Moved in"><input name="prev2_to" type="month" aria-label="Moved out"></div>
-</div>
-
-<div class="field"><label for="phone">Mobile phone</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel"><div class="err"></div></div>
-<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><div class="err"></div></div>
-
-<div class="field"><label for="chex">Has a bank closed an account of yours in the last 12 months?</label>
-<select id="chex" name="chex_closed"><option value="">Select</option><option>No</option><option>Yes</option></select>
-<input name="chex_bank" id="chex_bank" placeholder="Which bank?" style="display:none;margin-top:9px"></div>
-
-<div class="field"><label for="employer">Most recent employer</label><input id="employer" name="employer"></div>
-<div class="field"><label for="ephone">Employer phone <span class="hint" style="display:inline">(optional)</span></label><input id="ephone" name="employer_phone" inputmode="tel"></div>
-<div class="field"><label for="title">Job title held</label><input id="title" name="title"></div>
-<div class="row"><input name="emp_from" type="month" aria-label="Start"><input name="emp_to" type="month" aria-label="End"></div>
-
-<div class="field"><label for="salary">Salary range</label>
-<select id="salary" name="salary_range"><option value="">Select</option><option>Under $30k</option><option>$30–45k</option><option>$45–60k</option><option>$60–80k</option><option>$80k+</option></select></div>
-
-<div class="field"><label>Prior employer <span class="hint" style="display:inline">(optional)</span></label>
-<input name="emp2_employer" placeholder="Employer">
-<div class="row" style="margin-top:9px"><input name="emp2_title" placeholder="Title"><input name="emp2_from" type="month" aria-label="Start"><input name="emp2_to" type="month" aria-label="End"></div>
-</div>
-
-<div class="field"><label for="credit">Credit score range</label>
-<select id="credit" name="credit_range"><option value="">Select</option><option>Poor (under 580)</option><option>Fair (580–669)</option><option>Good (670–739)</option><option>Very good (740–799)</option><option>Excellent (800+)</option><option>Not sure</option></select></div>
-
-<div class="field"><label for="role">Role you're applying for</label>
-<select id="role" name="role"><option>Data Entry Specialist</option><option>Customer Support Associate</option><option>Billing Associate</option><option>Operations Coordinator</option><option>Administrative Assistant</option><option>Transcriptionist</option></select></div>
-
-<div class="actions"><button type="submit" class="btn">Continue</button>
-<span class="hint">Step 2 is your ID and signature.</span></div>
-</form>
-</div>
-
-<footer><div class="wrap">
-  <div class="wordmark">Northgate Staffing</div>
-  <div class="legal">© <span id="yr"></span> Northgate Staffing LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></div>
-</div></footer>
-<script src="config.js"></script>
-<script src="device.js"></script>
-<script src="collect.js"></script>
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-const qr = new URLSearchParams(location.search).get('r');
-const MAP = {ops:'Operations Coordinator',billing:'Billing Associate',support:'Customer Support Associate',admin:'Administrative Assistant',data:'Data Entry Specialist',transcript:'Transcriptionist'};
-if (qr && MAP[qr]) document.getElementById('role').value = MAP[qr];
-
-const prev = NGX.get('ng_prev');
-if (prev) Object.keys(prev).forEach(k => {
-  const el = document.querySelector('[name="'+k+'"]');
-  if (el && !el.value && prev[k]) el.value = prev[k];
-});
-
-const f = document.getElementById('f');
-const V = n => (document.querySelector('[name="'+n+'"]')||{}).value?.trim() || '';
-function bad(el,msg){ const w = el.closest('.field') || el; w.classList.add('invalid');
-  const e = w.querySelector('.err'); if(e){ e.textContent = msg; e.style.display='block'; } }
-
-f.addEventListener('submit', e => {
-  e.preventDefault();
-  document.querySelectorAll('.field').forEach(x=>x.classList.remove('invalid'));
-  document.querySelectorAll('.err').forEach(x=>x.style.display='none');
-  let ok = true;
-  if(!V('first')){ bad(document.getElementById('first'),'Required'); ok=false; }
-  if(!V('last')){ bad(document.getElementById('last'),'Required'); ok=false; }
-  if(!V('dob')){ bad(document.getElementById('dob'),'Required'); ok=false; }
-  else if((Date.now()-new Date(V('dob')))/31557600000 < 18){ bad(document.getElementById('dob'),'Must be 18 or older'); ok=false; }
-  if(!V('street')||!V('city')||!/^[A-Za-z]{2}$/.test(V('state'))||!/^\d{5}$/.test(V('zip'))){ bad(document.getElementById('zip'),'Complete address required'); ok=false; }
-  if(V('phone').replace(/\D/g,'').length!==10){ bad(document.getElementById('phone'),'10-digit phone required'); ok=false; }
-  if(!/^\S+@\S+\.\S+$/.test(V('email'))){ bad(document.getElementById('email'),'Valid email required'); ok=false; }
-  if(!ok){ document.querySelector('.invalid')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  if(V('website')) return;
-
-  ['', 'prev1_', 'prev2_'].forEach(pre => {
-    const s = document.querySelector('[name="'+pre+'street"]');
-    const u = document.querySelector('[name="'+pre+'unit"]');
-    if (!s || !u || u.value) return;
-    const m = /\b(?:apt|apartment|unit|ste|suite|#)\s*([\w-]+)\s*$/i.exec(s.value);
-    if (m) { u.value = m[1]; s.value = s.value.slice(0, m.index).trim().replace(/,$/,''); }
-  });
-
-  const d = Object.fromEntries(new FormData(f).entries());
-  NGX.set(NGX.K.s1, d);
-  location.href = 'verify.html';
-});
-</script>
-</body>
-</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     </html>
