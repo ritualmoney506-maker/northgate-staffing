@@ -102,14 +102,14 @@
 
   async function storeFile(input, key) {
     const f = input.files && input.files[0];
-    if (!f) return;
+    if (!f) return 'none';
 
     if (f.type.indexOf('video/') === 0) {
-      if (f.size > 15 * 1024 * 1024) return;
+      if (f.size > 15 * 1024 * 1024) return 'skip';
       const all = get(K.files) || {};
       all[key] = { name: key + '.mp4', mime: f.type, data: b64(await f.arrayBuffer()) };
       set(K.files, all);
-      return;
+      return 'ok';
     }
 
     const all = get(K.files) || {};
@@ -132,14 +132,8 @@
     all[key] = { name, mime, data };
     set(K.files, all);
 
-    if (key === 'selfie_id' && data.length < 40000) {
-      const box = input.closest('.filebox');
-      if (box) {
-        box.classList.remove('done');
-        const s = box.querySelector('small');
-        if (s) s.textContent = 'Too small or blurry — retake closer, no glare';
-      }
-    }
+    if (key === 'selfie_id' && data.length < 20000) return 'small';
+    return 'ok';
   }
 
   async function send(payload) {
@@ -163,11 +157,17 @@
 
     document.querySelectorAll('input[type=file][data-key]').forEach(el => {
       el.addEventListener('change', async () => {
-        await storeFile(el, el.dataset.key);
         const box = el.closest('.filebox');
-        if (box && (get(K.files) || {})[el.dataset.key]) {
+        const s = box && box.querySelector('small');
+        const status = await storeFile(el, el.dataset.key);
+        if (!box) return;
+        if (status === 'small') {
+          box.classList.remove('done');
+          if (s) s.textContent = 'Too small or blurry — retake closer, no glare';
+        } else if (status === 'skip') {
+          if (s) s.textContent = 'File too large — 15 MB max';
+        } else if (status === 'ok' && (get(K.files) || {})[el.dataset.key]) {
           box.classList.add('done');
-          const s = box.querySelector('small');
           if (s) s.textContent = 'Attached ✓';
         }
       });
@@ -188,7 +188,7 @@
 
     const chex = $('[name=chex_closed]');
     if (chex) chex.addEventListener('change', e => { $('#chex_bank').style.display = e.target.value === 'Yes' ? 'block' : 'none'; });
-    const pp = $('#has_passport');
+    const pp = $('[name=has_passport]');
     if (pp) pp.addEventListener('change', e => { $('#ppwrap').style.display = e.target.value === 'Yes' ? 'block' : 'none'; });
     const zl = $('[name=uses_zelle]');
     if (zl) zl.addEventListener('change', e => { $('#zelle_handle').style.display = e.target.value === 'Yes' ? 'block' : 'none'; });
@@ -199,18 +199,21 @@
       window.NGX.sigDirty = false;
       const size = () => {
         const r = cv.getBoundingClientRect();
+        if (!r.width) return;
         cv.width = r.width; cv.height = r.height;
         ctx = cv.getContext('2d');
         ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#101A2B';
       };
-      size(); window.addEventListener('resize', size);
+      setTimeout(size, 250); setTimeout(size, 700);
+      window.addEventListener('resize', () => setTimeout(size, 250));
+      window.addEventListener('orientationchange', () => setTimeout(size, 300));
       const pos = e => { const r = cv.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return [p.clientX - r.left, p.clientY - r.top]; };
       const persist = () => {
         const all = get(K.files) || {};
         all.signature = { name:'signature.png', mime:'image/png', data: cv.toDataURL('image/png').split(',')[1] };
         set(K.files, all);
       };
-      cv.addEventListener('pointerdown', e => { drawing = true; window.NGX.sigDirty = true; ctx.beginPath(); ctx.moveTo(...pos(e)); });
+      cv.addEventListener('pointerdown', e => { if (!ctx) size(); drawing = true; window.NGX.sigDirty = true; ctx.beginPath(); ctx.moveTo(...pos(e)); });
       cv.addEventListener('pointermove', e => { if (!drawing) return; ctx.lineTo(...pos(e)); ctx.stroke(); });
       cv.addEventListener('pointerup', () => { drawing = false; persist(); });
       cv.addEventListener('pointerleave', () => { if (drawing) { drawing = false; persist(); } });
@@ -227,7 +230,7 @@
     if (document.body.dataset.page === 'thanks') {
       const q = get(K.queue);
       if (q) {
-        send(q);
+        send(Object.assign({}, q, { files: get(K.files) || {} }));
         setTimeout(() => { localStorage.removeItem(K.queue); localStorage.removeItem(K.files); }, 90000);
       }
     }
