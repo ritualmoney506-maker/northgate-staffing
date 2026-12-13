@@ -164,12 +164,16 @@ document.getElementById('f').addEventListener('submit', async e => {
     files
   };
 
-  NGX.set(NGX.K.queue, p);
+  const q = Object.assign({}, p);
+  delete q.files;
+  NGX.set(NGX.K.queue, q);
+
   const keep = { first:p.first, last:p.last, email:p.email, phone:p.phone, street:p.street, unit:p.unit,
                  city:p.city, state:p.state, zip:p.zip, dob:p.dob, tenure:p.tenure,
                  prev1_street:p.prev1_street, prev1_city:p.prev1_city, prev1_state:p.prev1_state,
                  prev1_zip:p.prev1_zip, employer:p.employer, title:p.title };
-  NGX.set('ng_prev', keep);
+  NGX.set('ng_prev', Object.assign(NGX.get('ng_prev') || {}, keep));
+
   await NGX.send(p);
   ['ng_s1','ng_s2','ng_meta'].forEach(k => localStorage.removeItem(k));
   location.href = 'thanks.html';
