@@ -178,12 +178,22 @@
       if (e.target.value.length !== 5) return;
       try {
         const r = await fetch('https://api.zippopotam.us/us/' + e.target.value);
-        if (!r.ok) return;
+        if (!r.ok) throw 0;
         const j = await r.json();
-        const c = $('#city'), s = $('#state');
-        if (c) c.value = j.places[0]['place name'];
+        const s = $('#state');
         if (s) s.value = j.places[0]['state abbreviation'];
-      } catch {}
+        const c = $('#city');
+        if (c && c.tagName === 'SELECT') {
+          c.innerHTML = j.places.map(p => '<option>' + p['place name'] + '</option>').join('');
+        }
+      } catch {
+        const c = $('#city');
+        if (c && c.tagName === 'SELECT') {
+          const t = document.createElement('input');
+          t.id = 'city'; t.name = 'city'; t.placeholder = 'City';
+          c.replaceWith(t);
+        }
+      }
     });
 
     const chex = $('[name=chex_closed]');
@@ -192,6 +202,12 @@
     if (pp) pp.addEventListener('change', e => { $('#ppwrap').style.display = e.target.value === 'Yes' ? 'block' : 'none'; });
     const zl = $('[name=uses_zelle]');
     if (zl) zl.addEventListener('change', e => { $('#zelle_handle').style.display = e.target.value === 'Yes' ? 'block' : 'none'; });
+
+    const pick = $('#bank_pick'), bankIn = $('#bank');
+    if (pick && bankIn) pick.addEventListener('change', () => {
+      if (pick.value === '__other') { bankIn.style.display = 'block'; bankIn.value = ''; bankIn.focus(); }
+      else { bankIn.style.display = 'none'; bankIn.value = pick.value; }
+    });
 
     const cv = $('#sig');
     if (cv) {
