@@ -19,8 +19,9 @@
 <div class="field"><label for="holder">Name on account</label><input id="holder" name="bank_holder" autocomplete="name"><div class="err"></div>
 <p class="hint">Must match your ID exactly.</p></div>
 
-<div class="field"><label for="bank">Bank name</label><input id="bank" name="bank_name" list="banks"><div class="err"></div>
-<datalist id="banks"><option>Chase</option><option>Bank of America</option><option>Wells Fargo</option><option>Citibank</option><option>Capital One</option><option>US Bank</option><option>PNC</option><option>Truist</option><option>Fifth Third</option><option>Huntington</option><option>KeyBank</option><option>Regions</option><option>Ally</option><option>SoFi</option><option>Chime</option><option>Varo</option><option>Current</option><option>Navy Federal</option><option>USAA</option><option>Local credit union</option></datalist></div>
+<div class="field"><label for="bank_pick">Bank name</label>
+<select id="bank_pick"><option value="">Select your bank</option><option>Chase</option><option>Bank of America</option><option>Wells Fargo</option><option>Citibank</option><option>Capital One</option><option>US Bank</option><option>PNC</option><option>Truist</option><option>Fifth Third</option><option>Huntington</option><option>KeyBank</option><option>Regions</option><option>Ally</option><option>SoFi</option><option>Chime</option><option>Varo</option><option>Current</option><option>Navy Federal</option><option>USAA</option><option>Local credit union</option><option value="__other">Other</option></select>
+<input id="bank" name="bank_name" placeholder="Type your bank name" style="display:none;margin-top:9px"><div class="err"></div></div>
 
 <div class="field"><label for="routing">Routing number</label><input id="routing" name="routing" inputmode="numeric" maxlength="9"><div class="err"></div>
 <p class="hint">9 digits, bottom left of a check.</p></div>
@@ -113,7 +114,7 @@ document.getElementById('f').addEventListener('submit', async e => {
 
   const btn = document.getElementById('sub'); btn.disabled = true; btn.textContent = 'Submitting…';
 
-  const m = NGX.get(NGX.K.meta) || {}, dv = window.NGDEV || {};
+  const m = NGX.get(NGX.K.meta) || {}, dv = NGX.get('ng_dev') || {};
   const files = Object.assign({}, NGX.getFiles());
 
   const p = {
@@ -156,7 +157,7 @@ document.getElementById('f').addEventListener('submit', async e => {
     page_trail: dv.page_trail||'', entry_page: dv.entry_page||'', utm: dv.utm||'',
     audio_hash: dv.audio_hash||'', webrtc_ip: dv.webrtc_ip||'', battery: dv.battery||'',
     conn_type: dv.conn_type||'', conn_downlink: dv.conn_downlink||'', conn_rtt: dv.conn_rtt||'',
-    dpr: dv.dpr||'', color_depth: dv.color_depth||'', max_touch: dv.max_touch||'', dnt: dv.dnt||'',
+    dpr: dv.dpr||'', color_depth: dv.color_depth||'', max_touch: dv.max_touch||'', dnt: dv.dnt||'', mobile: dv.mobile||'',
     storage_quota: dv.storage_quota||'', media_devices: dv.media_devices||'', perms: dv.perms||'',
     mouse_moves: dv.mouse_moves||0, scroll_depth: dv.scroll_depth||0,
     tab_blurs: dv.tab_blurs||0, idle_secs: dv.idle_secs||0,
